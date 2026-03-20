@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIENDA - Sistema Profesional de Gestión de Ventas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #2c3e50;
+        }
+
+        .promo {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 40px;
+            color: white;
+        }
+
+        .promo-content {
+            max-width: 950px;
+            text-align: center;
+        }
+
+        .promo-emoji {
+            font-size: 120px;
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+
+        .promo-content h1 {
+            font-size: 72px;
+            margin-bottom: 10px;
+            font-weight: 800;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .promo-subtitle {
+            font-size: 32px;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .promo-description {
+            font-size: 16px;
+            margin-bottom: 50px;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        .promo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .promo-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .promo-card:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-15px);
+        }
+
+        .promo-card-emoji {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .promo-card-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .promo-card-text {
+            font-size: 14px;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 18px 50px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .section {
+            min-height: 100vh;
+            padding: 100px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 80px;
+        }
+
+        .section.s1 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .section.s2 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .section.s3 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .section.s4 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .section.s5 { background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); }
+        .section.s6 { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+
+        .container {
+            display: flex;
+            gap: 80px;
+            align-items: flex-start;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 1500px;
+            width: 100%;
+        }
+
+        .phone {
+            width: 450px;
+            height: 880px;
+            background: #000;
+            border-radius: 55px;
+            padding: 14px;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.7);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .phone::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 220px;
+            height: 30px;
+            background: #000;
+            border-radius: 0 0 35px 35px;
+            z-index: 10;
+        }
+
+        .phone::after {
+            content: '';
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 130px;
+            height: 6px;
+            background: #333;
+            border-radius: 50%;
+            z-index: 10;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 45px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            z-index: 1;
+        }
+
+        .phone-header {
+            height: 70px;
+            background: linear-gradient(135deg, #1976D2 0%, #1565c0 100%);
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            padding-left: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .phone-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: white;
+        }
+
+        .phone-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .phone-content::-webkit-scrollbar-thumb {
+            background: #1976D2;
+            border-radius: 3px;
+        }
+
+        .view {
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .phone-menu {
+            height: 70px;
+            background: linear-gradient(135deg, #1976D2 0%, #1565c0 100%);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .menu-btn {
+            flex: 1;
+            height: 100%;
+            background: none;
+            color: rgba(255,255,255,0.7);
+            border: none;
+            cursor: pointer;
+            font-size: 10px;
+            font-weight: bold;
+            text-align: center;
+            padding: 0;
+            transition: all 0.3s;
+            border-top: 4px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+        }
+
+        .menu-btn:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .menu-btn.active {
+            border-top-color: white;
+            background: rgba(255,255,255,0.25);
+            color: white;
+        }
+
+        .menu-btn .emoji {
+            font-size: 18px;
+        }
+
+        .explanation {
+            background: white;
+            padding: 50px;
+            border-radius: 25px;
+            box-shadow: 0 20px 70px rgba(0,0,0,0.3);
+            max-width: 600px;
+            max-height: 750px;
+            overflow-y: auto;
+        }
+
+        .explanation::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .explanation::-webkit-scrollbar-thumb {
+            background: #1976D2;
+        }
+
+        .explanation h2 {
+            font-size: 28px;
+            color: #1976D2;
+            margin-bottom: 15px;
+            border-bottom: 4px solid #1976D2;
+            padding-bottom: 12px;
+        }
+
+        .explanation p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        .explanation strong {
+            color: #1976D2;
+        }
+
+        .section-title {
+            text-align: center;
+            color: white;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            margin-bottom: 40px;
+        }
+
+        .section-title .emoji {
+            font-size: 80px;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .section-title h1 {
+            font-size: 52px;
+            font-weight: 800;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #1976D2;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #1976D2 0%, #1565c0 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(25, 118, 210, 0.3);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #4CAF50 0%, #388e3c 100%);
+        }
+
+        .btn-success:hover {
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-small {
+            background: #f0f0f0;
+            color: #1976D2;
+            border: 2px solid #ddd;
+            padding: 6px 10px;
+            font-size: 11px;
+            margin: 0 2px;
+            width: auto;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-small:hover {
+            background: #e3f2fd;
+            border-color: #1976D2;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 13px;
+            margin-bottom: 15px;
+            transition: border-color 0.3s;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #1976D2;
+        }
+
+        .product-item {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            padding: 14px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .product-item:hover {
+            border-color: #1976D2;
+            box-shadow: 0 4px 15px rgba(25, 118, 210, 0.1);
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .product-name {
+            font-weight: bold;
+            color: #1976D2;
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+
+        .product-code {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .product-price {
+            font-weight: bold;
+            color: #1976D2;
+            font-size: 14px;
+        }
+
+        .cart-item {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f0f8ff 100%);
+            border-left: 5px solid #1976D2;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .cart-item-name {
+            font-weight: bold;
+            color: #1976D2;
+            margin-bottom: 4px;
+        }
+
+        .cart-item-qty {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .total-box {
+            background: linear-gradient(135deg, #1976D2 0%, #1565c0 100%);
+            color: white;
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            box-shadow: 0 6px 20px rgba(25, 118, 210, 0.3);
+        }
+
+        .invoice {
+            background: #f8f9fa;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 14px;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .invoice-line {
+            padding: 4px 0;
+            border-bottom: 1px dashed #ddd;
+            color: #333;
+        }
+
+        .invoice-total {
+            text-align: right;
+            font-weight: bold;
+            padding: 8px 0;
+            color: #1976D2;
+        }
+
+        .chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 90px;
+            margin: 15px 0;
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 12px;
+            gap: 8px;
+        }
+
+        .bar {
+            width: 20px;
+            background: linear-gradient(to top, #1976D2, #42a5f5);
+            border-radius: 3px 3px 0 0;
+        }
+
+        .stats-box {
+            background: linear-gradient(135deg, #1976D2 0%, #1565c0 100%);
+            color: white;
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 14px;
+            font-weight: bold;
+            line-height: 2;
+        }
+
+        .sales-item {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 25% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 85%;
+            max-width: 420px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .modal-buttons button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .modal-confirm {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .modal-cancel {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: #2c3e50;
+            color: #999;
+            font-size: 13px;
+        }
+
+        @media (max-width: 1200px) {
+            .container {
+                flex-direction: column;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .phone {
+                width: 360px;
+                height: 720px;
+            }
+
+            .section {
+                padding: 60px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <h3 style="color: #1976D2;">⚠️ ¿Eliminar?</h3>
+            <p id="deleteMessage" style="color: #666; margin-bottom: 15px;"></p>
+            <div class="modal-buttons">
+                <button class="modal-confirm" onclick="confirmDelete()">✓ Eliminar</button>
+                <button class="modal-cancel" onclick="closeModal()">✗ Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="promo">
+        <div class="promo-content">
+            <div class="promo-emoji">🏪</div>
+            <h1>TIENDA</h1>
+            <p class="promo-subtitle">✨ Revoluciona tu negocio con automatización inteligente</p>
+            <p class="promo-description">Sistema profesional de gestión de ventas creado con AppSheet que automatiza completamente tu negocio, elimina errores y aumenta ventas exponencialmente</p>
+
+            <div class="promo-grid">
+                <div class="promo-card">
+                    <div class="promo-card-emoji">📦</div>
+                    <div class="promo-card-title">Catálogo Inteligente</div>
+                    <div class="promo-card-text">Gestiona productos con códigos de barras, búsqueda avanzada y edición instantánea</div>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-card-emoji">💰</div>
+                    <div class="promo-card-title">Ventas Rápidas</div>
+                    <div class="promo-card-text">Procesa transacciones en segundos con carrito inteligente y cálculos automáticos</div>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-card-emoji">🧾</div>
+                    <div class="promo-card-title">Facturas Automáticas</div>
+                    <div class="promo-card-text">Genera comprobantes profesionales al instante con cumplimiento normativo</div>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-card-emoji">📊</div>
+                    <div class="promo-card-title">Control Financiero</div>
+                    <div class="promo-card-text">Dashboard en tiempo real con análisis de ganancias y tendencias</div>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-card-emoji">⚡</div>
+                    <div class="promo-card-title">Precisión Total</div>
+                    <div class="promo-card-text">Cálculos automáticos sin errores manuales, matemáticas perfectas</div>
+                </div>
+                <div class="promo-card">
+                    <div class="promo-card-emoji">🔒</div>
+                    <div class="promo-card-title">Seguridad Máxima</div>
+                    <div class="promo-card-text">Datos protegidos en la nube con respaldos automáticos 24/7</div>
+                </div>
+            </div>
+
+            <button class="cta-button" onclick="document.getElementById('sec-1').scrollIntoView({behavior:'smooth'})">
+                🚀 Explorar Sistema Completo
+            </button>
+        </div>
+    </div>
+
+    <section id="sec-1" class="section s1">
+        <div style="text-align: center; color: white; margin-bottom: 40px;">
+            <div style="font-size: 70px; margin-bottom: 15px;">📦</div>
+            <h1 style="font-size: 52px; font-weight: 800;">Gestión de Artículos</h1>
+        </div>
+        <div class="container">
+            <div class="phone">
+                <div class="phone-screen">
+                    <div class="phone-header" id="header">📦 Artículos</div>
+                    <div class="phone-content" id="content">
+                        <div class="view">
+                            <input type="text" class="search-box" placeholder="🔍 Buscar...">
+                            <div id="productList"></div>
+                            <button class="btn btn-success" onclick="switchView('agregar', 1)">➕ Agregar</button>
+                        </div>
+                    </div>
+                    <div class="phone-menu">
+                        <button class="menu-btn active" onclick="switchView('articulos', 0)"><span class="emoji">📦</span> Artículos</button>
+                        <button class="menu-btn" onclick="switchView('agregar', 1)"><span class="emoji">➕</span> Agregar</button>
+                        <button class="menu-btn" onclick="switchView('vender', 2)"><span class="emoji">💰</span> Vender</button>
+                        <button class="menu-btn" onclick="switchView('factura', 3)"><span class="emoji">🧾</span> Factura</button>
+                        <button class="menu-btn" onclick="switchView('ventas', 4)"><span class="emoji">📊</span> Ventas</button>
+                    </div>
+                </div>
+            </div>
+            <div class="explanation">
+                <h2>📦 Gestión de Artículos</h2>
+                <p>🎯 <strong>Pantalla principal</strong> para administrar tu catálogo completo con máxima eficiencia y profesionalismo.</p>
+                <p>🔍 <strong>Búsqueda Avanzada:</strong> Encuentra cualquier producto por nombre o código instantáneamente. Perfecta para catálogos grandes.</p>
+                <p>💎 <strong>Información:</strong> Visualiza nombre, código de barras y precio de cada artículo en interfaz intuitiva.</p>
+                <p>✏️ <strong>Editar:</strong> Modifica nombre, precio o código en tiempo real. Cambios aplicados inmediatamente.</p>
+                <p>🗑️ <strong>Eliminar:</strong> Borra productos con confirmación de seguridad. Double-check para evitar errores.</p>
+                <p>➕ <strong>Agregar:</strong> Registra nuevos productos en segundos. Disponibles al instante para vender.</p>
+                <p>💡 <strong>Clave:</strong> Un catálogo bien organizado es la base del éxito comercial y satisfacción del cliente.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sec-2" class="section s2">
+        <div style="text-align: center; color: white; margin-bottom: 40px;">
+            <div style="font-size: 70px; margin-bottom: 15px;">➕</div>
+            <h1 style="font-size: 52px; font-weight: 800;">Agregar Producto</h1>
+        </div>
+        <div class="container">
+            <div class="phone">
+                <div class="phone-screen">
+                    <div class="phone-header">➕ Nuevo Producto</div>
+                    <div class="phone-content">
+                        <div class="view">
+                            <div class="form-group">
+                                <label class="form-label">📝 Nombre</label>
+                                <input type="text" class="form-input" id="newName" placeholder="Ej: Jugo Premium">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">💵 Precio</label>
+                                <input type="number" class="form-input" id="newPrice" placeholder="0.00" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">🔢 Código</label>
+                                <input type="text" class="form-input" id="newCode" placeholder="Código único">
+                            </div>
+                            <button class="btn btn-success" onclick="addProduct()">✅ Guardar</button>
+                            <button class="btn" onclick="switchView('articulos', 0)">❌ Cancelar</button>
+                        </div>
+                    </div>
+                    <div class="phone-menu">
+                        <button class="menu-btn" onclick="switchView('articulos', 0)"><span class="emoji">📦</span> Artículos</button>
+                        <button class="menu-btn active" onclick="switchView('agregar', 1)"><span class="emoji">➕</span> Agregar</button>
+                        <button class="menu-btn" onclick="switchView('vender', 2)"><span class="emoji">💰</span> Vender</button>
+                        <button class="menu-btn" onclick="switchView('factura', 3)"><span class="emoji">🧾</span> Factura</button>
+                        <button class="menu-btn" onclick="switchView('ventas', 4)"><span class="emoji">📊</span> Ventas</button>
+                    </div>
+                </div>
+            </div>
+            <div class="explanation">
+                <h2>➕ Agregar Nuevo Producto</h2>
+                <p>📋 <strong>Formulario completo</strong> para registrar productos. Todos los campos obligatorios para datos válidos.</p>
+                <p>📝 <strong>Nombre:</strong> Identidad clara. Aparecerá en lista de compra y facturas de venta.</p>
+                <p>💵 <strong>Precio:</strong> Precio de venta unitario. Se usa automáticamente en todas las transacciones.</p>
+                <p>🔢 <strong>Código:</strong> Identificador único perfecto para escanear con lectores de código de barras.</p>
+                <p>✅ <strong>Guardar:</strong> Registra el producto al instante. Aparece en catálogo listo para vender.</p>
+                <p>❌ <strong>Cancelar:</strong> Cierra sin guardar. Regresa a artículos sin cambios.</p>
+                <p>🚀 <strong>Velocidad:</strong> Los nuevos productos se activan instantáneamente sin demoras.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sec-3" class="section s3">
+        <div style="text-align: center; color: white; margin-bottom: 40px;">
+            <div style="font-size: 70px; margin-bottom: 15px;">💰</div>
+            <h1 style="font-size: 52px; font-weight: 800;">Realizar Venta</h1>
+        </div>
+        <div class="container">
+            <div class="phone">
+                <div class="phone-screen">
+                    <div class="phone-header">💰 Realizar Venta</div>
+                    <div class="phone-content">
+                        <div class="view">
+                            <input type="text" class="search-box" placeholder="📱 Escanear...">
+                            <div style="font-size: 13px; font-weight: bold; color: #1976D2; margin-bottom: 12px;">🛒 CARRITO</div>
+                            <div id="cartDisplay"></div>
+                            <div class="total-box" id="totalDisplay">TOTAL: $0.00</div>
+                            <button class="btn btn-success" onclick="switchView('factura', 3)">✅ Procesar</button>
+                        </div>
+                    </div>
+                    <div class="phone-menu">
+                        <button class="menu-btn" onclick="switchView('articulos', 0)"><span class="emoji">📦</span> Artículos</button>
+                        <button class="menu-btn" onclick="switchView('agregar', 1)"><span class="emoji">➕</span> Agregar</button>
+                        <button class="menu-btn active" onclick="switchView('vender', 2)"><span class="emoji">💰</span> Vender</button>
+                        <button class="menu-btn" onclick="switchView('factura', 3)"><span class="emoji">🧾</span> Factura</button>
+                        <button class="menu-btn" onclick="switchView('ventas', 4)"><span class="emoji">📊</span> Ventas</button>
+                    </div>
+                </div>
+            </div>
+            <div class="explanation">
+                <h2>💰 Sistema de Ventas</h2>
+                <p>⚡ <strong>Pantalla ultra rápida</strong>. Procesa transacciones complejas en segundos sin errores.</p>
+                <p>📱 <strong>Búsqueda:</strong> Busca por nombre o escanea código de barras. Encuentra al instante.</p>
+                <p>🛒 <strong>Carrito Inteligente:</strong> Agrega productos automáticamente. Visualiza cantidades y subtotales en tiempo real.</p>
+                <p>💹 <strong>Cálculo:</strong> Subtotal, IVA 16% y total calculados sin errores. Matemáticas perfectas.</p>
+                <p>✅ <strong>Procesar:</strong> Confirma venta. Genera factura profesional automáticamente.</p>
+                <p>⚙️ <strong>Velocidad:</strong> Optimizado para cajas con alto flujo. Atención rápida garantizada.</p>
+                <p>🎯 <strong>Actualización:</strong> Carrito se actualiza en tiempo real mostrando siempre el total correcto.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sec-4" class="section s4">
+        <div style="text-align: center; color: white; margin-bottom: 40px;">
+            <div style="font-size: 70px; margin-bottom: 15px;">🧾</div>
+            <h1 style="font-size: 52px; font-weight: 800;">Factura de Venta</h1>
+        </div>
+        <div class="container">
+            <div class="phone">
+                <div class="phone-screen">
+                    <div class="phone-header">🧾 Factura #001</div>
+                    <div class="phone-content">
+                        <div class="view">
+                            <div class="invoice">
+                                <div style="text-align: center; font-weight: bold; margin-bottom: 10px; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 10px;">
+                                    ════════════════<br>
+                                    🏪 TIENDA - FACTURA<br>
+                                    ════════════════
+                                </div>
+                                <div id="invoiceItems"></div>
+                                <div class="invoice-total" id="invoiceTotal">TOTAL = $0.00</div>
+                                <div style="text-align: center; font-size: 10px; color: #999; margin-top: 10px;">
+                                    <span id="invoiceTime"></span>
+                                </div>
+                            </div>
+                            <button class="btn" onclick="switchView('ventas', 4)">➡️ Continuar</button>
+                        </div>
+                    </div>
+                    <div class="phone-menu">
+                        <button class="menu-btn" onclick="switchView('articulos', 0)"><span class="emoji">📦</span> Artículos</button>
+                        <button class="menu-btn" onclick="switchView('agregar', 1)"><span class="emoji">➕</span> Agregar</button>
+                        <button class="menu-btn" onclick="switchView('vender', 2)"><span class="emoji">💰</span> Vender</button>
+                        <button class="menu-btn active" onclick="switchView('factura', 3)"><span class="emoji">🧾</span> Factura</button>
+                        <button class="menu-btn" onclick="switchView('ventas', 4)"><span class="emoji">📊</span> Ventas</button>
+                    </div>
+                </div>
+            </div>
+            <div class="explanation">
+                <h2>🧾 Factura Automática</h2>
+                <p>📄 <strong>Comprobante oficial</strong> generado automáticamente al procesar cada venta. Documento legal completo.</p>
+                <p>🔢 <strong>Número Único:</strong> Cada factura recibe número secuencial para auditoría e historial completo.</p>
+                <p>📦 <strong>Productos:</strong> Lista completa con cantidades, precio unitario y subtotal de cada artículo.</p>
+                <p>💵 <strong>Desglose:</strong> Muestra claramente subtotal, IVA 16% e total final sin ambigüedades.</p>
+                <p>⏰ <strong>Fecha/Hora:</strong> Marca de tiempo exacta para trazabilidad completa y auditoría.</p>
+                <p>🖨️ <strong>Formato:</strong> Listo para imprimir en papel térmico o enviar digitalmente.</p>
+                <p>💾 <strong>Documento oficial:</strong> Debe guardarse permanentemente como registro contable.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sec-5" class="section s5">
+        <div style="text-align: center; color: white; margin-bottom: 40px;">
+            <div style="font-size: 70px; margin-bottom: 15px;">📊</div>
+            <h1 style="font-size: 52px; font-weight: 800;">Ventas y Ganancias</h1>
+        </div>
+        <div class="container">
+            <div class="phone">
+                <div class="phone-screen">
+                    <div class="phone-header">📊 Panel Control</div>
+                    <div class="phone-content">
+                        <div class="view">
+                            <div style="font-size: 13px; font-weight: bold; color: #1976D2; margin-bottom: 12px;">📈 GRÁFICO</div>
+                            <div class="chart">
+                                <div class="bar" style="height: 40px;"></div>
+                                <div class="bar" style="height: 60px;"></div>
+                                <div class="bar" style="height: 35px;"></div>
+                                <div class="bar" style="height: 65px;"></div>
+                            </div>
+                            <div style="text-align: center; font-size: 10px; color: #999; margin-bottom: 12px;">Lun • Mar • Mié • Jue</div>
+                            <div class="stats-box">
+                                💰 VENDIDO<br>$5,230<br><br>
+                                📈 GANANCIAS<br>$2,615
+                            </div>
+                            <div style="font-size: 12px; font-weight: bold; color: #1976D2; margin-bottom: 10px;">🕐 ÚLTIMAS VENTAS</div>
+                            <div id="salesList"></div>
+                        </div>
+                    </div>
+                    <div class="phone-menu">
+                        <button class="menu-btn" onclick="switchView('articulos', 0)"><span class="emoji">📦</span> Artículos</button>
+                        <button class="menu-btn" onclick="switchView('agregar', 1)"><span class="emoji">➕</span> Agregar</button>
+                        <button class="menu-btn" onclick="switchView('vender', 2)"><span class="emoji">💰</span> Vender</button>
+                        <button class="menu-btn" onclick="switchView('factura', 3)"><span class="emoji">🧾</span> Factura</button>
+                        <button class="menu-btn active" onclick="switchView('ventas', 4)"><span class="emoji">📊</span> Ventas</button>
+                    </div>
+                </div>
+            </div>
+            <div class="explanation">
+                <h2>📊 Panel de Control</h2>
+                <p>🎯 <strong>Dashboard profesional</strong> con análisis detallado en tiempo real. Visualiza tu negocio al instante.</p>
+                <p>📈 <strong>Gráfico de Ventas:</strong> Barras por días para identificar patrones. Visualiza qué días generan más ingresos.</p>
+                <p>💰 <strong>Total Vendido:</strong> Suma acumulada de todas las transacciones completadas exitosamente.</p>
+                <p>💵 <strong>Ganancias Netas:</strong> Ganancia real después de costos. El número que realmente importa.</p>
+                <p>🕐 <strong>Historial:</strong> Transacciones recientes con número, hora exacta y monto. Trazabilidad completa.</p>
+                <p>💡 <strong>Inteligencia:</strong> Datos para decisiones estratégicas basadas en hechos reales y números confiables.</p>
+                <p>🚀 <strong>Monitoreo:</strong> Identifica tendencias, oportunidades y áreas de crecimiento constantemente.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section s6">
+        <div class="container" style="flex-direction: column;">
+            <div style="text-align: center; color: white;">
+                <div style="font-size: 70px; margin-bottom: 15px;">🚀</div>
+                <h1 style="font-size: 52px; font-weight: 800;">¡Tu Transformación Comienza Aquí!</h1>
+            </div>
+            <div style="background: white; padding: 60px 50px; border-radius: 30px; box-shadow: 0 30px 80px rgba(0,0,0,0.3); max-width: 700px; text-align: center;">
+                <h2 style="color: #1976D2; font-size: 36px; margin-bottom: 20px;">🏪 TIENDA - Tu Solución Definitiva</h2>
+                <p style="font-size: 16px; color: #666; line-height: 2; margin-bottom: 30px;">
+                    TIENDA es tu socio en el éxito empresarial. Automatiza procesos, elimina errores y toma decisiones basadas en datos reales.
+                </p>
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 20px;">
+                    <p style="font-size: 15px; line-height: 2;">
+                        ✨ <strong>Interfaz moderna</strong><br>
+                        ⚡ <strong>Cálculos automáticos sin errores</strong><br>
+                        📊 <strong>Dashboard en tiempo real</strong><br>
+                        🔒 <strong>Datos protegidos en la nube</strong><br>
+                        ☁️ <strong>Sincronización automática</strong><br>
+                        📱 <strong>iOS, Android y Web</strong><br>
+                        🛠️ <strong>Creado con AppSheet</strong><br>
+                        💪 <strong>Soporte 24/7</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="footer">
+        © 2024 TIENDA - Creado con ❤️ por Dany Montesinos | Hecho con AppSheet
+    </div>
+
+    <script>
+        const products = [
+            { name: 'Coca Cola', price: 15, code: '001' },
+            { name: 'Sabritas', price: 18, code: '002' },
+            { name: 'Agua Pura', price: 10, code: '003' },
+            { name: 'Galletas', price: 12, code: '004' }
+        ];
+
+        let deleteIndex = -1;
+        const cart = [
+            { name: 'Coca Cola', qty: 1, price: 15 },
+            { name: 'Sabritas', qty: 2, price: 18 }
+        ];
+        const sales = [
+            { num: '001', time: '14:30', total: 59.16 },
+            { num: '002', time: '15:15', total: 45.50 },
+            { num: '003', time: '16:00', total: 32.80 }
+        ];
+
+        function renderProducts() {
+            const html = products.map((p, i) => `
+                <div class="product-item">
+                    <div class="product-info">
+                        <div class="product-name">📦 ${p.name}</div>
+                        <div class="product-code">🔢 COD: ${p.code}</div>
+                    </div>
+                    <div class="product-price">💵 $${p.price}</div>
+                    <button class="btn-small" onclick="deleteProduct(${i})">🗑️</button>
+                </div>
+            `).join('');
+            const el = document.getElementById('productList');
+            if (el) el.innerHTML = html;
+        }
+
+        function renderCart() {
+            const html = cart.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-name">📦 ${item.name}</div>
+                    <div class="cart-item-qty">💰 ${item.qty}x $${item.price} = $${item.qty * item.price}</div>
+                </div>
+            `).join('');
+            const el = document.getElementById('cartDisplay');
+            if (el) el.innerHTML = html;
+
+            const total = cart.reduce((sum, item) => sum + (item.qty * item.price), 0);
+            const iva = total * 0.16;
+            const finalTotal = total + iva;
+            
+            const totalEl = document.getElementById('totalDisplay');
+            if (totalEl) {
+                totalEl.innerHTML = `<div style="font-size: 12px; margin-bottom: 6px;">💵 $${total} | 📊 IVA: $${iva.toFixed(2)}</div>💰 $${finalTotal.toFixed(2)}`;
+            }
+
+            const invoiceItems = cart.map(item => `<div class="invoice-line">📦 ${item.name} x${item.qty} = $${(item.qty * item.price).toFixed(2)}</div>`).join('');
+            const invEl = document.getElementById('invoiceItems');
+            if (invEl) {
+                invEl.innerHTML = invoiceItems + `<div class="invoice-line">SUBTOTAL = $${total.toFixed(2)}</div><div class="invoice-line">IVA = $${iva.toFixed(2)}</div>`;
+            }
+            
+            const totalInvEl = document.getElementById('invoiceTotal');
+            if (totalInvEl) totalInvEl.textContent = `TOTAL = $${finalTotal.toFixed(2)}`;
+
+            const now = new Date();
+            const timeEl = document.getElementById('invoiceTime');
+            if (timeEl) timeEl.textContent = `${now.toLocaleDateString('es-ES')} ${now.toLocaleTimeString('es-ES').substring(0, 5)}`;
+        }
+
+        function renderSales() {
+            const html = sales.map(s => `
+                <div class="sales-item">
+                    <span style="color: #1976D2; font-weight: bold;">🧾 #${s.num}</span>
+                    <span style="color: #999;">⏰ ${s.time}</span>
+                    <span style="color: #1976D2; font-weight: bold;">💰 $${s.total}</span>
+                </div>
+            `).join('');
+            const el = document.getElementById('salesList');
+            if (el) el.innerHTML = html;
+        }
+
+        function addProduct() {
+            const name = document.getElementById('newName').value;
+            const price = parseFloat(document.getElementById('newPrice').value);
+            const code = document.getElementById('newCode').value;
+            if (name && price && code) {
+                products.push({ name, price, code });
+                document.getElementById('newName').value = '';
+                document.getElementById('newPrice').value = '';
+                document.getElementById('newCode').value = '';
+                renderProducts();
+                switchView('articulos', 0);
+            } else {
+                alert('⚠️ Completa todos los campos');
+            }
+        }
+
+        function deleteProduct(index) {
+            deleteIndex = index;
+            document.getElementById('deleteMessage').textContent = `¿Eliminar "${products[index].name}" de forma permanente?`;
+            document.getElementById('deleteModal').style.display = 'block';
+        }
+
+        function confirmDelete() {
+            products.splice(deleteIndex, 1);
+            renderProducts();
+            closeModal();
+        }
+
+        function closeModal() {
+            document.getElementById('deleteModal').style.display = 'none';
+        }
+
+        function switchView(viewName, btnIndex) {
+            const views = {
+                'articulos': `
+                    <div class="view">
+                        <input type="text" class="search-box" placeholder="🔍 Buscar...">
+                        <div id="productList"></div>
+                        <button class="btn btn-success" onclick="switchView('agregar', 1)">➕ Agregar</button>
+                    </div>
+                `,
+                'agregar': `
+                    <div class="view">
+                        <div class="form-group">
+                            <label class="form-label">📝 Nombre</label>
+                            <input type="text" class="form-input" id="newName" placeholder="Ej: Jugo">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">💵 Precio</label>
+                            <input type="number" class="form-input" id="newPrice" placeholder="0.00" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">🔢 Código</label>
+                            <input type="text" class="form-input" id="newCode" placeholder="Código">
+                        </div>
+                        <button class="btn btn-success" onclick="addProduct()">✅ Guardar</button>
+                        <button class="btn" onclick="switchView('articulos', 0)">❌ Cancelar</button>
+                    </div>
+                `,
+                'vender': `
+                    <div class="view">
+                        <input type="text" class="search-box" placeholder="📱 Escanear...">
+                        <div style="font-size: 13px; font-weight: bold; color: #1976D2; margin-bottom: 12px;">🛒 CARRITO</div>
+                        <div id="cartDisplay"></div>
+                        <div class="total-box" id="totalDisplay">TOTAL: $0.00</div>
+                        <button class="btn btn-success" onclick="switchView('factura', 3)">✅ Procesar</button>
+                    </div>
+                `,
+                'factura': `
+                    <div class="view">
+                        <div class="invoice">
+                            <div style="text-align: center; font-weight: bold; margin-bottom: 10px; color: #1976D2; border-bottom: 2px solid #1976D2; padding-bottom: 10px;">
+                                ════════════════<br>
+                                🏪 TIENDA<br>
+                                ════════════════
+                            </div>
+                            <div id="invoiceItems"></div>
+                            <div class="invoice-total" id="invoiceTotal">TOTAL = $0.00</div>
+                            <div style="text-align: center; font-size: 10px; color: #999; margin-top: 10px;">
+                                <span id="invoiceTime"></span>
+                            </div>
+                        </div>
+                        <button class="btn" onclick="switchView('ventas', 4)">➡️ Continuar</button>
+                    </div>
+                `,
+                'ventas': `
+                    <div class="view">
+                        <div style="font-size: 12px; font-weight: bold; color: #1976D2; margin-bottom: 10px;">📈 GRÁFICO</div>
+                        <div class="chart">
+                            <div class="bar" style="height: 40px;"></div>
+                            <div class="bar" style="height: 60px;"></div>
+                            <div class="bar" style="height: 35px;"></div>
+                            <div class="bar" style="height: 65px;"></div>
+                        </div>
+                        <div style="text-align: center; font-size: 10px; color: #999; margin-bottom: 12px;">Lun • Mar • Mié • Jue</div>
+                        <div class="stats-box">
+                            💰 VENDIDO<br>$5,230<br><br>
+                            📈 GANANCIAS<br>$2,615
+                        </div>
+                        <div style="font-size: 12px; font-weight: bold; color: #1976D2; margin-bottom: 10px;">🕐 VENTAS</div>
+                        <div id="salesList"></div>
+                    </div>
+                `
+            };
+
+            const headerTexts = {
+                'articulos': '📦 Artículos',
+                'agregar': '➕ Nuevo Producto',
+                'vender': '💰 Vender',
+                'factura': '🧾 Factura',
+                'ventas': '📊 Panel'
+            };
+
+            document.getElementById('header').textContent = headerTexts[viewName];
+            document.getElementById('content').innerHTML = views[viewName];
+
+            document.querySelectorAll('.menu-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.menu-btn')[btnIndex].classList.add('active');
+
+            renderProducts();
+            renderCart();
+            renderSales();
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('deleteModal');
+            if (event.target === modal) modal.style.display = 'none';
+        }
+
+        renderProducts();
+        renderCart();
+        renderSales();
+    </script>
+</body>
+</html>
